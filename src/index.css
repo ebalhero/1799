@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #1b1b1b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #1b1b1b;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-fraunces-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 1;
+  }
+}
+
+.font-inter {
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+
+.num-clean {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Smooth Editorial Animations (matching promo699.lxfilmpro.com) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes cardSwayLeft {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-2.8deg);
+  }
+}
+
+@keyframes cardSwayRight {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(2.8deg);
+  }
+}
+
+@keyframes badgePop {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(6deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes ctaBreath {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 6px 0 #e1cfe1, 0 10px 24px rgba(0, 0, 0, 0.14);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 8px 0 #e1cfe1, 0 16px 30px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes secTick {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes softFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.animate-card-sway-left {
+  animation: cardSwayLeft 4.8s ease-in-out infinite;
+}
+
+.animate-card-sway-right {
+  animation: cardSwayRight 5.1s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badgePop 3s ease-in-out infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Static hard lilac shadow for CTA pill buttons (no floating/breathing loop) */
+.cta-pill-shadow {
+  box-shadow: 0 6px 0 #e1cfe1, 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.animate-sec-tick {
+  animation: secTick 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-soft-fade-up {
+  animation: softFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-card-sway-left,
+  .animate-card-sway-right,
+  .animate-badge-pop,
+  .animate-shimmer-sweep,
+  .animate-cta-breath,
+  .animate-sec-tick,
+  .animate-soft-fade-up,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+}
